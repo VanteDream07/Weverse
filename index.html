@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weverse Shop — SATURDAY Official Store</title>
+    <meta name="description" content="Official Weverse Shop for K-pop group SATURDAY. Shop albums, vinyls, Coachella editions, discover member dossiers, stage history, and latest news.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Indie+Flower&family=Inria+Serif:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Jomhuria&family=Kavivanar&family=Kavoon&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+ 
+    <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+   
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <div class="header-top">
+                <div class="location-group">
+                    <div class="select-wrap">
+                        <button class="select-box" id="countryBtn" type="button" aria-label="Select country">
+                            <i class="fa-solid fa-location-dot icon-pin"></i>
+                            <span id="countryLabel">Korea</span>
+                            <i class="fa-solid fa-caret-down"></i>
+                        </button>
+                        <div class="dropdown-menu" id="countryDropdown">
+                            <button type="button" data-country="Korea">Korea</button>
+                            <button type="button" data-country="England">England</button>
+                            <button type="button" data-country="Japan">Japan</button>
+                            <button type="button" data-country="USA">USA</button>
+                            <button type="button" data-country="Europe">Europe (DHL)</button>
+                        </div>
+                    </div>
+
+                    <div class="select-wrap">
+                        <button class="select-box" id="currencyBtn" type="button" aria-label="Select currency">
+                            <span id="currencyLabel">KR</span>
+                            <i class="fa-solid fa-caret-down"></i>
+                        </button>
+                        <div class="dropdown-menu" id="currencyDropdown">
+                            <button type="button" data-currency="KR" data-symbol="$" data-rate="1">KR (USD $)</button>
+                            <button type="button" data-currency="EU" data-symbol="€" data-rate="0.92">EU (EUR €)</button>
+                            <button type="button" data-currency="UK" data-symbol="£" data-rate="0.79">UK (GBP £)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#home" class="logo" data-route="home">
+                    <span class="logo-text">Weverse Shop</span>
+                </a>
+
+                <div class="user-actions">
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Light and Dark Theme" title="Switch Light / Dark Theme">
+                        <span class="theme-toggle-track">
+                            <i class="fa-solid fa-sun sun-icon"></i>
+                            <i class="fa-solid fa-moon moon-icon"></i>
+                            <span class="theme-toggle-thumb"></span>
+                        </span>
+                        <span class="theme-label" id="themeLabel">Light</span>
+                    </button>
+
+                    <a href="#profile" class="action-btn" data-route="profile" aria-label="Profile" title="My Cabinet">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+                    <a href="#wishlist" class="action-btn badge-wrap" data-route="wishlist" aria-label="Wishlist" title="Favorites">
+                        <i class="fa-solid fa-heart"></i>
+                        <span class="action-badge" id="wishlistBadge">0</span>
+                    </a>
+                    <a href="#bag" class="action-btn badge-wrap" data-route="bag" aria-label="Shopping Bag" title="Shopping Bag">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="action-badge" id="cartBadge">3</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="header-bottom">
+                <button class="catalogue-btn" id="burgerBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
+                    <i class="fa-solid fa-bars"></i>
+                    <span>Catalogue</span>
+                </button>
+
+                <nav class="main-nav" aria-label="Main Navigation">
+                    <a href="#home" class="nav-link active" data-route="home">Home</a>
+                    <a href="#about" class="nav-link" data-route="about">About Us</a>
+                    <a href="#news" class="nav-link" data-route="news">News</a>
+                    <a href="#sale" class="nav-link" data-route="sale">SALE</a>
+                    <a href="#contacts" class="nav-link" data-route="contacts">Contacts</a>
+                </nav>
+
+                <form class="search-box" id="headerSearchForm" role="search">
+                    <input type="text" id="headerSearchInput" placeholder="Search...." autocomplete="off" aria-label="Search merch or secrets">
+                    <button class="search-btn" type="submit" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+
+                <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+                    <div class="mobile-menu-header">
+                        <span class="mobile-menu-title">Menu &amp; Catalogue</span>
+                        <button type="button" class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close menu">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="mobile-links-group">
+                        <a href="#home" class="mobile-nav-link" data-route="home"><i class="fa-solid fa-house"></i> Home</a>
+                        <a href="#about" class="mobile-nav-link" data-route="about"><i class="fa-solid fa-users"></i> About Us</a>
+                        <a href="#news" class="mobile-nav-link" data-route="news"><i class="fa-solid fa-newspaper"></i> News</a>
+                        <a href="#sale" class="mobile-nav-link" data-route="sale"><i class="fa-solid fa-tags"></i> SALE</a>
+                        <a href="#contacts" class="mobile-nav-link" data-route="contacts"><i class="fa-solid fa-truck-fast"></i> Contacts &amp; Delivery</a>
+                        <a href="#profile" class="mobile-nav-link" data-route="profile"><i class="fa-solid fa-user"></i> My Cabinet</a>
+                        <a href="#wishlist" class="mobile-nav-link" data-route="wishlist"><i class="fa-solid fa-heart"></i> Wishlist</a>
+                        <a href="#bag" class="mobile-nav-link" data-route="bag"><i class="fa-solid fa-bag-shopping"></i> Shopping Bag</a>
+                    </div>
+                    <div class="mobile-theme-row">
+                        <span>Theme:</span>
+                        <button class="mobile-theme-btn" id="mobileThemeBtn" type="button">Switch Theme</button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="appMain">
+
+       
+        <section class="page-view active" id="page-home" data-page="home">
+           
+            <div class="hero-banner" id="heroBanner">
+                <div class="hero-parallax-bg" id="heroParallaxBg"></div>
+                <div class="hero-spotlight-overlay"></div>
+                <div class="hero-particles" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="hero-content">
+                    <div class="hero-title-row">
+                        <span class="hero-word hero-word-left reveal-pop">Satur</span>
+                        <button class="lightstick-hitbox" id="lightstickSecretBtn" type="button" title="Tap the SD Lightstick! ✨" aria-label="SD Lightstick interactive easter egg">
+                            <span class="lightstick-aura"></span>
+                            <span class="lightstick-badge">SD</span>
+                        </button>
+                        <span class="hero-word hero-word-right reveal-pop">day</span>
+                    </div>
+                    <p class="hero-subtitle figma-motion-subtitle">Forever your SaturdaY!</p>
+                    <div class="hero-cta-row">
+                        <a href="#about" class="hero-pill-btn" data-route="about">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Explore SATURDAY
+                        </a>
+                        <button class="hero-pill-btn hero-pill-outline" id="scrollToCatalogBtn" type="button">
+                            <i class="fa-solid fa-compact-disc"></i> Shop Releases
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-lightstick-status" id="lightstickModeToast" aria-live="polite"></div>
+            </div>
+
+            
+            <section class="merch-slider-section reveal-on-scroll">
+                <div class="section-header-bar">
+                    <div>
+                        <span class="eyebrow-tag">Featured Releases</span>
+                        <h2 class="section-title-display">SATURDAY Merch Spotlight</h2>
+                    </div>
+                    <div class="slider-controls">
+                        <button class="slider-arrow" id="merchPrevBtn" type="button" aria-label="Previous product">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-arrow" id="merchNextBtn" type="button" aria-label="Next product">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="merch-slider-viewport" id="merchSliderViewport">
+                    <div class="merch-slider-track" id="merchSliderTrack">
+                       
+                    </div>
+                </div>
+                <div class="slider-dots" id="merchSliderDots"></div>
+            </section>
+
+          
+            <section class="catalog-container" id="catalogSection">
+                <aside class="catalog-sidebar reveal-on-scroll">
+                    <div class="sidebar-head">
+                        <h1 class="sidebar-title">Catalogue</h1>
+                        <button class="sidebar-reset-btn" id="resetFiltersBtn" type="button" title="Show all items">All</button>
+                    </div>
+                    <ul class="category-list" id="categoryList">
+                        <li><a href="#" class="active" data-category="all">All Releases</a></li>
+                        <li><a href="#" data-category="Albums">Albums</a></li>
+                        <li><a href="#" data-category="CD">CD</a></li>
+                        <li><a href="#" data-category="Vinyl's">Vinyl's</a></li>
+                        <li><a href="#" data-category="Small version">Small version</a></li>
+                        <li><a href="#" data-category="Autumn Merch">Autumn Merch</a></li>
+                        <li><a href="#" data-category="SD SOWOOZOO">SD SOWOOZOO <span class="category-coming-soon-badge">Coming soon!</span></a></li>
+                        <li><a href="#" data-category="Therapy Tour">Therapy Tour</a></li>
+                        <li><a href="#" data-category="Merch">Merch</a></li>
+                        <li><a href="#" data-category="Live">Live</a></li>
+                        <li><a href="#" data-category="Gift Sets">Gift Sets</a></li>
+                        <li><a href="#" data-category="Limited Editions">Limited Editions</a></li>
+                        <li><a href="#" data-category="Membership JP">Membership JP</a></li>
+                        <li><a href="#" data-category="Membership US">Membership US</a></li>
+                        <li><a href="#" data-category="Membership Global">Membership Global</a></li>
+                        <li><a href="#" data-category="SD23">SD23 <span class="category-coming-soon-badge">Coming soon!</span></a></li>
+                        <li><a href="#" data-category="Lightstick">Lightstick</a></li>
+                        <li><a href="#" data-category="New Arrivals">New Arrivals</a></li>
+                        <li><a href="#" data-category="Sale">Sale</a></li>
+                    </ul>
+                </aside>
+
+                <div class="catalog-content">
+                    <div class="catalog-toolbar">
+                        <span class="catalog-count" id="catalogCountLabel">Showing 6 products</span>
+                        <div class="catalog-sort">
+                            <label for="sortSelect">Sort:</label>
+                            <select id="sortSelect">
+                                <option value="featured">Featured</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="rating">Top Rated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        
+                    </div>
+
+                    <div class="pagination" id="catalogPagination">
+                        <button type="button" class="page-num active" data-page-num="1">1</button>
+                        <button type="button" class="page-num" data-page-num="2">2</button>
+                        <button type="button" class="page-num" data-page-num="3">3</button>
+                        <span class="dots">...</span>
+                        <button type="button" class="page-num" data-page-num="1">All</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+       
+        <section class="page-view" id="page-about" data-page="about">
+           
+            <div class="stage-parallax-wrapper" id="stageParallaxWrapper">
+                <div class="parallax-layer parallax-bg-stadium" data-depth="0.18"></div>
+                <div class="parallax-layer parallax-beams" data-depth="0.35">
+                    <div class="beam beam-1"></div>
+                    <div class="beam beam-2"></div>
+                    <div class="beam beam-3"></div>
+                </div>
+                <div class="parallax-layer parallax-crowd-stars" data-depth="0.55" aria-hidden="true"></div>
+
+                <div class="about-hero-foreground" data-depth="0.12">
+                    <span class="eyebrow-tag light-pill">GDH AGENCY · HUBE ENTERTAINMENT</span>
+                    <h1 class="about-page-title">About Us</h1>
+                    <p class="about-hero-lead">“Shine with us, shine forever! Hello, we’re SATURDAY!”</p>
+                    <div class="about-mugshot-frame parallax-tilt-card">
+                        <img src="Image/Group photo 1.jpg" alt="SATURDAY 7 members lineup">
+                        <div class="mugshot-caption">DEBUT 08.03.2023 · 7 MEMBERS · SATELLITES</div>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="story-parallax-stage" id="storyParallaxStage">
+                <div class="story-stage-sticky-bg">
+                    <div class="story-bg-layer story-bg-1 active" style="background-image: url('Image/SD.jpg');"></div>
+                    <div class="story-bg-layer story-bg-2" style="background-image: url('Image/Yong.jpg');"></div>
+                    <div class="story-bg-layer story-bg-3" style="background-image: url('Image/SD2.jpg');"></div>
+                    <div class="story-bg-layer story-bg-4" style="background-image: url('Image/Group photo 2.jpg');"></div>
+                    <div class="story-stage-scrim"></div>
+                    <div class="floating-stage-orb orb-1"></div>
+                    <div class="floating-stage-orb orb-2"></div>
+                </div>
+
+                <div class="story-chapters-container">
+                    <article class="story-card reveal-on-scroll" data-bg-step="1">
+                        <span class="chapter-badge">Chapter 01</span>
+                        <h2>BEFORE THE WORLD KNEW OUR NAME</h2>
+                        <p>SATURDAY’s journey was never an easy one. Before becoming a group recognized on the international stage, SATURDAY went through two unsuccessful debut attempts. Each setback brought uncertainty, but the group’s story was far from over.</p>
+                    </article>
+
+                    <article class="story-card reveal-on-scroll" data-bg-step="1">
+                        <span class="chapter-badge">Chapter 02</span>
+                        <h2>THE FIRST CHAPTER — <button type="button" class="easter-inline-trigger" id="taejooSecretBtn" title="Hidden lore...">LEE TAE-JOO</button></h2>
+                        <p>Lee Tae-joo was the group’s first leader. However, his chapter with SATURDAY came to an end when he left the agency to continue his career elsewhere.</p>
+                    </article>
+
+                    <article class="story-card reveal-on-scroll" data-bg-step="2">
+                        <span class="chapter-badge">Chapter 03</span>
+                        <h2>THE SECOND CHAPTER — JOHN BURNS</h2>
+                        <p>John Burns became the group’s second leader. However, he showed little interest in SATURDAY and lacked the dedication needed to lead the members. Eventually, the agency decided to remove him from the leadership position.</p>
+                        <p>Despite losing his title as leader, John remained a member of SATURDAY, continuing his activities as the Lead Rapper.</p>
+                    </article>
+
+                    <article class="story-card reveal-on-scroll" data-bg-step="2">
+                        <span class="chapter-badge">Chapter 04</span>
+                        <h2>THE TURNING POINT — PARK JIYEON</h2>
+                        <p>Everything changed when Park Jiyeon joined SATURDAY on a two-year contract.</p>
+                        <p>His arrival marked the beginning of a completely new chapter. Taking on the role of leader, Jiyeon brought a fresh vision, determination, and a new sense of purpose to the group.</p>
+                        <p>He reshaped SATURDAY’s musical direction, stage image, and promotional strategy. His leadership became the driving force behind the group's transformation.</p>
+                    </article>
+
+                    <article class="story-card reveal-on-scroll" data-bg-step="3">
+                        <span class="chapter-badge">Chapter 05</span>
+                        <h2>THE RISE — FROM FAILURE TO GLOBAL SUCCESS</h2>
+                        <p>With Park Jiyeon at the helm, SATURDAY began to rebuild its identity and pursue new opportunities.</p>
+                        <p>What once seemed like another attempt at success became the beginning of something much greater. The group gradually gained recognition beyond its home country, opening the doors to an international career.</p>
+                    </article>
+
+                    <article class="story-card story-card-finale reveal-on-scroll" data-bg-step="4">
+                        <span class="chapter-badge">Chapter 06</span>
+                        <h2>MORE THAN A SECOND CHANCE</h2>
+                        <p>SATURDAY is more than just a K-pop group. It is a story of setbacks, change, determination, and a second chance.</p>
+                        <p>Two unsuccessful debuts could have been the end of their story. Instead, they became the beginning of a new era.</p>
+                        <blockquote class="story-mantra">
+                            They had two failed debuts.<br>
+                            One final chance.<br>
+                            And a leader who changed everything.<br>
+                            <strong>SATURDAY — The story doesn't end here.</strong>
+                        </blockquote>
+                    </article>
+                </div>
+            </div>
+
+           
+            <section class="members-section reveal-on-scroll" id="membersSection">
+                <div class="section-center-head">
+                    <span class="eyebrow-tag">7 Stars of SATURDAY</span>
+                    <h2 class="section-title-script">About Our Members</h2>
+                    <p class="section-subtitle">Swipe, click, or use arrow keys to explore each member's profile &amp; signature</p>
+                </div>
+
+             
+                <div class="member-selector-bar" id="memberSelectorBar" role="tablist" aria-label="Select SATURDAY member">
+                   
+                </div>
+
+               
+                <div class="member-slider-shell">
+                    <button class="member-nav-btn member-prev" id="memberPrevBtn" type="button" aria-label="Previous member">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div class="member-slider-viewport" id="memberSliderViewport">
+                        <div class="member-slider-track" id="memberSliderTrack">
+                           
+                        </div>
+                    </div>
+
+                    <button class="member-nav-btn member-next" id="memberNextBtn" type="button" aria-label="Next member">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="slider-dots member-dots" id="memberSliderDots"></div>
+            </section>
+
+            <section class="official-profile-section reveal-on-scroll">
+                <h2 class="section-title-script">Saturday official profile</h2>
+
+                <div class="official-profile-card">
+                    <div class="profile-facts-grid">
+                        <div class="fact-row">
+                            <span class="fact-label">Group Name</span>
+                            <span class="fact-value">Saturday</span>
+                        </div>
+                        <div class="fact-row">
+                            <span class="fact-label">Agency</span>
+                            <span class="fact-value">GDH (HUBE)</span>
+                        </div>
+                        <div class="fact-row">
+                            <span class="fact-label">Debut Date</span>
+                            <span class="fact-value">08.03.2023</span>
+                        </div>
+                        <div class="fact-row">
+                            <span class="fact-label">Members</span>
+                            <span class="fact-value">7</span>
+                        </div>
+                        <div class="fact-row">
+                            <span class="fact-label">Genre</span>
+                            <span class="fact-value">K-pop, Pop</span>
+                        </div>
+                        <div class="fact-row">
+                            <span class="fact-label">Fandom Name</span>
+                            <span class="fact-value">Satellites</span>
+                        </div>
+                        <div class="fact-row">
+                            <span class="fact-label">Official Colors</span>
+                            <span class="fact-value">
+                                <span class="color-swatch swatch-black"></span> Black,
+                                <span class="color-swatch swatch-purple"></span> Purple
+                            </span>
+                        </div>
+                        <div class="fact-row">
+                            <span class="fact-label">Greeting</span>
+                            <span class="fact-value">“Shine with us, shine forever! Hello, we're Saturday!”</span>
+                        </div>
+                        <div class="fact-row">
+                            <span class="fact-label">Debut Single</span>
+                            <span class="fact-value">“Fantastic Baby”</span>
+                        </div>
+                        <div class="fact-row">
+                            <span class="fact-label">Official Instagram</span>
+                            <span class="fact-value">@gdh.official</span>
+                        </div>
+                        <div class="fact-row fact-row-awards">
+                            <span class="fact-label">Awards</span>
+                            <div class="fact-value awards-columns">
+                                <div>
+                                    <h4>GROUP AWARDS</h4>
+                                    <ul>
+                                        <li>Korea Music Awards</li>
+                                        <li>Asia Artist Awards</li>
+                                        <li>MAMA Awards</li>
+                                        <li>Melon Music Awards</li>
+                                        <li>Golden Disc Awards</li>
+                                        <li>MTV Europe Music Awards</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4>INDIVIDUAL ACHIEVEMENTS</h4>
+                                    <ul>
+                                        <li>Park Jiyong — Coachella Special Collaboration Award</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+      
+        <section class="page-view" id="page-news" data-page="news">
+            <div class="page-banner-head reveal-on-scroll">
+                <span class="eyebrow-tag">GDH Agency Press</span>
+                <h1 class="section-title-script">News</h1>
+                <p class="section-subtitle">Official announcements, collaborations, and global milestones</p>
+            </div>
+
+            <div class="news-list-container" id="newsListContainer">
+               
+            </div>
+        </section>
+
+       
+        <section class="page-view" id="page-sale" data-page="sale">
+            <div class="sale-hero-banner reveal-on-scroll">
+                <div class="sale-hero-content">
+                    <span class="sale-flash-pill"><i class="fa-solid fa-bolt"></i> SATELLITES FLASH SALE · UP TO 35% OFF</span>
+                    <h1 class="section-title-script">SATURDAY Special SALE</h1>
+                    <p>Limited time offers on Coachella editions, vinyls, and pre-sell albums. Use code <strong>478839216</strong> at checkout!</p>
+                    <div class="sale-countdown" id="saleCountdown">
+                        <div class="cd-box"><span id="cdHours">14</span><small>HRS</small></div>
+                        <div class="cd-box"><span id="cdMins">38</span><small>MIN</small></div>
+                        <div class="cd-box"><span id="cdSecs">52</span><small>SEC</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sale-grid-wrap">
+                <div class="products-grid sale-products-grid" id="saleProductsGrid">
+             
+                </div>
+            </div>
+        </section>
+
+  
+        <section class="page-view" id="page-contacts" data-page="contacts">
+            <div class="contacts-container">
+                <div class="contacts-section-block reveal-on-scroll">
+                    <h1 class="section-title-script">Delivery</h1>
+                    <div class="info-cards-grid delivery-grid">
+                        <div class="lilac-feature-card">
+                            <img src="Icons/mdi_courier-fast.svg" alt="" class="feature-svg-icon">
+                            <span>Currier</span>
+                        </div>
+                        <div class="lilac-feature-card">
+                            <img src="Icons/deliver.svg" alt="" class="feature-svg-icon">
+                            <span>DHL department</span>
+                        </div>
+                        <div class="lilac-feature-card">
+                            <img src="Icons/by yourself.svg" alt="" class="feature-svg-icon">
+                            <span>Take by yourself</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contacts-section-block reveal-on-scroll">
+                    <h2 class="section-title-script">Payment</h2>
+                    <div class="info-cards-grid payment-grid">
+                        <div class="lilac-feature-card">
+                            <img src="Icons/logos_mastercard.svg" alt="Mastercard" class="feature-svg-icon">
+                            <span>Mastercard</span>
+                        </div>
+                        <div class="lilac-feature-card">
+                            <img src="Icons/visa.svg" alt="Visa" class="feature-svg-icon feature-visa">
+                            <span>VISA</span>
+                        </div>
+                        <div class="lilac-feature-card">
+                            <i class="fa-brands fa-paypal feature-fa-icon"></i>
+                            <span>PayPal</span>
+                        </div>
+                        <div class="lilac-feature-card">
+                            <img src="Icons/by hand.svg" alt="" class="feature-svg-icon">
+                            <span>Payment upon delivery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contacts-section-block reveal-on-scroll">
+                    <h2 class="section-title-script">Contacts</h2>
+                    <div class="contacts-split-card">
+                        <div class="contacts-details">
+                            <p><i class="fa-solid fa-location-dot"></i> <strong>Address:</strong> Korea, Seoul, Jong-ro 22</p>
+                            <p><i class="fa-solid fa-plane-departure"></i> <strong>Delivery:</strong> All Europe countries with DHL Post</p>
+                            <p><i class="fa-solid fa-clock"></i> <strong>Work hours:</strong> 08:00 AM - 17:00 PM</p>
+                            <p><i class="fa-solid fa-phone"></i> <strong>Manager number:</strong> +82 20 478 59 40</p>
+                        </div>
+                        <form class="contact-message-form" id="contactForm">
+                            <h3>Send a message to GDH Support</h3>
+                            <input type="text" placeholder="Your name / Weverse ID" required>
+                            <input type="email" placeholder="Email address" required>
+                            <textarea rows="3" placeholder="Ask about orders, shipping, or fanclub..." required></textarea>
+                            <button type="submit" class="primary-pill-btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+     
+        <section class="page-view" id="page-product" data-page="product">
+            <div class="product-detail-container" id="productDetailContainer">
+               
+            </div>
+
+           
+            <section class="merch-slider-section related-merch-section">
+                <div class="section-header-bar">
+                    <div>
+                        <span class="eyebrow-tag">Satellites Also Bought</span>
+                        <h2 class="section-title-display">More From SATURDAY</h2>
+                    </div>
+                </div>
+                <div class="related-cards-row" id="relatedProductsRow"></div>
+            </section>
+        </section>
+
+    
+        <section class="page-view" id="page-profile" data-page="profile">
+            <div class="profile-page-wrap">
+                <div class="profile-brand-header">
+                    <span class="saturday-gradient-word">Saturday</span>
+                    <span class="cabinet-sub">My Cabinet</span>
+                </div>
+
+                <div class="profile-layout">
+                    <aside class="profile-sidebar-glass">
+                        <div class="profile-user-head">
+                            <img src="Image/Jiyoung.jpg" alt="xxx_parckjiyoung" class="profile-avatar">
+                            <div>
+                                <div class="profile-username">xxx_parckjiyoung</div>
+                                <span class="profile-tier-badge">Satellites VIP</span>
+                            </div>
+                        </div>
+
+                        <nav class="profile-tabs-nav" id="profileTabsNav">
+                            <button type="button" class="profile-tab-btn" data-ptab="info">My info</button>
+                            <button type="button" class="profile-tab-btn active" data-ptab="orders">My order history</button>
+                            <button type="button" class="profile-tab-btn" data-ptab="address">My Address</button>
+                            <button type="button" class="profile-tab-btn" data-ptab="returns">My Returns and Exchange</button>
+                            <button type="button" class="profile-tab-btn" data-ptab="cards">My Pay cards</button>
+                            <button type="button" class="profile-tab-btn" data-ptab="membership">Membership</button>
+                            <button type="button" class="profile-tab-btn live-tab" data-ptab="live"><span class="live-dot"></span> LIVE</button>
+                            <button type="button" class="profile-tab-btn logout-tab" id="profileLogoutBtn">Log out</button>
+                        </nav>
+                    </aside>
+
+                    <div class="profile-content-panel" id="profileContentPanel">
+                       
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    
+        <section class="page-view" id="page-wishlist" data-page="wishlist">
+            <div class="page-banner-head reveal-on-scroll">
+                <span class="eyebrow-tag">Saved Releases</span>
+                <h1 class="section-title-script">My Wishlist</h1>
+            </div>
+            <div class="wishlist-grid-wrap">
+                <div class="products-grid" id="wishlistGrid"></div>
+            </div>
+        </section>
+
+   
+        <section class="page-view" id="page-bag" data-page="bag">
+            <div class="checkout-shell">
+                <div class="checkout-card-lavender">
+                    <div class="checkout-top-brand">
+                        <h1 class="checkout-weverse-title">Weverse Shop</h1>
+                        <nav class="checkout-breadcrumbs" aria-label="Checkout progress">
+                            <a href="#home" data-route="home">BACK TO SHOP</a>
+                            <span>&gt;</span>
+                            <strong class="crumb-active">SHOPPING BAG</strong>
+                            <span>&gt;</span>
+                            <span>CHECKOUT</span>
+                            <span>&gt;</span>
+                            <span>CONFIRMATION</span>
+                        </nav>
+                    </div>
+
+                    <div class="checkout-grid">
+                     
+                        <form class="checkout-form-col" id="checkoutForm">
+                            <p class="shipping-to-label">Shipping to: <span id="checkoutCountry">England</span></p>
+                            <h2 class="checkout-heading">Checkout</h2>
+
+                            <div class="checkout-group-label">SHIPPING DETAILS</div>
+                            <hr class="checkout-divider">
+                            <div class="checkout-inputs-stack">
+                                <input type="text" id="shipName" value="William J. Moriarty" placeholder="Full Name" required>
+                                <input type="email" id="shipEmail" value="william.j.m@gmail.com" placeholder="Email Address" required>
+                                <input type="text" id="shipCountry" value="England" placeholder="Country" required>
+                                <input type="text" id="shipStreet" value="Royal St. 234" placeholder="Street Address" required>
+                                <input type="text" id="shipPost" value="DHL № 146   W1J8RE" placeholder="Postal / DHL Code" required>
+                                <input type="tel" id="shipPhone" value="+44 (020) 3647 0563" placeholder="Phone Number" required>
+                            </div>
+
+                            <div class="checkout-group-label">PAYMENT DETAILS</div>
+                            <hr class="checkout-divider">
+                            <label class="field-caption" for="cardNumber">NUMBER OF CARD</label>
+                            <div class="card-input-wrap">
+                                <input type="text" id="cardNumber" value="4456 9373 1378 2784" maxlength="19" required>
+                                <img src="Icons/visa.svg" alt="VISA" class="card-visa-badge">
+                            </div>
+
+                            <div class="card-split-row">
+                                <div>
+                                    <label class="field-caption" for="cardExpiry">VALID THROUGH</label>
+                                    <input type="text" id="cardExpiry" value="03/30" maxlength="5" required>
+                                </div>
+                                <div>
+                                    <label class="field-caption" for="cardCvc">CVC CODE</label>
+                                    <input type="password" id="cardCvc" value="168" maxlength="4" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="purchase-submit-btn" id="purchaseSubmitBtn">
+                                PURCHASE 329,22 $
+                            </button>
+                        </form>
+
+                  
+                        <div class="checkout-order-col">
+                            <div class="order-col-head">
+                                <span>YOUR ORDER</span>
+                                <button type="button" class="edit-order-btn" id="editOrderBtn">EDIT ORDER</button>
+                            </div>
+                            <hr class="checkout-divider">
+
+                            <div class="order-items-list" id="checkoutItemsList">
+                                <!-- Rendered dynamically -->
+                            </div>
+
+                            <hr class="checkout-divider">
+                            <div class="order-summary-lines">
+                                <div class="summary-line">
+                                    <span>Subtotal</span>
+                                    <strong id="checkoutSubtotal">229,22 $</strong>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Shipping ( Express )</span>
+                                    <strong id="checkoutShipping">100 $</strong>
+                                </div>
+                                <div class="summary-line discount-line hidden" id="discountLine">
+                                    <span>Promocode Discount</span>
+                                    <strong id="checkoutDiscount">-0,00 $</strong>
+                                </div>
+                                <div class="summary-line summary-total">
+                                    <span>Total</span>
+                                    <strong id="checkoutTotal">329,22 $</strong>
+                                </div>
+                            </div>
+
+                            <hr class="checkout-divider">
+                            <div class="promocode-box">
+                                <input type="text" id="promoCodeInput" value="478839216" placeholder="Enter promocode (try SATUR7DAY)">
+                                <button type="button" class="confirm-promo-btn" id="confirmPromoBtn">CONFIRM PROMOCODE</button>
+                            </div>
+                            <p class="promo-feedback" id="promoFeedback"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-top-row">
+                <a href="#home" class="footer-logo" data-route="home">Weverse Shop</a>
+                <nav class="footer-nav" aria-label="Footer Navigation">
+                    <a href="#home" data-route="home">Home</a>
+                    <a href="#about" data-route="about">About Us</a>
+                    <a href="#news" data-route="news">News</a>
+                    <a href="#sale" data-route="sale">SALE</a>
+                    <a href="#contacts" data-route="contacts">Contacts</a>
+                </nav>
+            </div>
+
+            <div class="footer-mid-row">
+                <div class="footer-contacts">
+                    <p>Address: Korea, Seoul, Jong-ro 22</p>
+                    <p>Work hours: 08:00 AM - 17:00 PM</p>
+                    <p>Manager number: +82 20 478 59 40</p>
+                </div>
+                <div class="footer-payments">
+                    <span class="pay-badge"><i class="fa-brands fa-paypal"></i></span>
+                    <img src="Icons/logos_mastercard.svg" alt="Mastercard" class="footer-pay-svg">
+                    <img src="Icons/visa.svg" alt="Visa" class="footer-pay-svg footer-pay-visa">
+                </div>
+            </div>
+
+            <div class="footer-bottom-row">
+                <p class="footer-copy">© 2026 Weverse Shop. All rights reserved. Enjoy our music, with love WS.</p>
+                <div class="footer-easter-status" id="easterCounterBadge" title="Find all 4 hidden secrets on the site!">
+                    <i class="fa-solid fa-star"></i> Secrets: <span id="easterCountNum">0</span>/4
+                </div>
+                <div class="footer-legal">
+                    <a href="#contacts" data-route="contacts">Privacy Policy</a>
+                    <a href="#contacts" data-route="contacts">Terms of Service</a>
+                    <a href="#contacts" data-route="contacts">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+    <div class="dynamite-player" id="dynamitePlayer" aria-label="Official Music Player">
+     
+        <div id="ytPlayerMount" class="yt-hidden-mount" aria-hidden="true"></div>
+        <audio id="localDynamiteAudio" preload="auto" loop>
+            <source src="Audio/dynamite.mp3?v=full" type="audio/mpeg">
+        </audio>
+
+        <button class="player-disc-btn" id="playerToggleBtn" type="button" aria-label="Play or Pause Music">
+            <span class="vinyl-disc" id="vinylDisc">
+                <i class="fa-solid fa-music"></i>
+            </span>
+        </button>
+
+        <div class="player-meta">
+            <div class="player-status" id="playerStatusText">Official Sound ♪</div>
+            <div class="eq-bars" id="eqBars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <button type="button" class="player-icon-btn" id="playerMuteBtn" aria-label="Mute or Unmute">
+                <i class="fa-solid fa-volume-high" id="playerVolIcon"></i>
+            </button>
+            <button type="button" class="player-icon-btn" id="playerCollapseBtn" aria-label="Minimize player">
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+        </div>
+    </div>
+
+   
+    <div class="modal-backdrop" id="appModal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
